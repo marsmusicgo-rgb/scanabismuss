@@ -941,6 +941,10 @@ captureBtn.addEventListener('click', async () => {
     c.width = webcam.videoWidth;
     c.height = webcam.videoHeight;
     const ctx = c.getContext('2d');
+    if (settings.facingMode === 'user') {
+      ctx.translate(c.width, 0);
+      ctx.scale(-1, 1);
+    }
     ctx.drawImage(webcam, 0, 0);
     capturedImageDataURL = c.toDataURL('image/png');
     previewImage.src = capturedImageDataURL;
@@ -1584,7 +1588,7 @@ function applySettingsToUI() {
 
 function applySettingsRuntime() {
   if (webcam) {
-    webcam.style.transform = 'none';
+    webcam.style.transform = (settings.facingMode === 'user') ? 'scaleX(-1)' : 'none';
   }
 }
 
@@ -1700,3 +1704,4 @@ initGate();
 </script>
 </body>
 </html>
+
